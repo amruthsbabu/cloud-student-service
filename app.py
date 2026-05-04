@@ -7,8 +7,11 @@ from urllib3.util.retry import Retry
 from flask import Flask, jsonify
 from aws_xray_sdk.core import xray_recorder
 from aws_xray_sdk.ext.flask.middleware import XRayMiddleware
+from flask_cors import CORS
 
 app = Flask(__name__)
+
+CORS(app, origins=["http://amruth-s3-frontend.s3-website.ap-south-2.amazonaws.com"])
 
 # X-Ray tracing configuration (optional)
 ENABLE_XRAY = os.environ.get("ENABLE_XRAY", "false").lower() == "true"
